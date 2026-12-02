@@ -78,7 +78,7 @@ export function checkAvailability(
   if (duration > MAX_DURATION) {
     return {
       status: "unavailable",
-      reason: `This request is ${duration} minutes long. Please shorten it to ${MAX_DURATION} minutes or less.`,
+      reason: `Duration is ${duration}. Maximum is ${MAX_DURATION} minutes, please shorten it.`,
     };
   }
 
