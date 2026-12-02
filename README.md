@@ -19,6 +19,7 @@ Open the local URL printed by Vite.
 Use the following checks:
 
 ```bash
+npm test          # Vitest, regression tests in src/lib/booking.test.ts
 npm run typecheck
 npm run lint
 npm run build
