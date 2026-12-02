@@ -29,15 +29,21 @@ describe("AC2: duration limit", () => {
     expect(check(900, 1021).status).toBe("unavailable");
   });
 
-  it("121-minute message shows the entered duration and the 120-minute limit", () => {
-    const result = check(900, 1021);
-    if (result.status !== "unavailable") throw new Error("expected unavailable");
-    expect(result.reason).toMatch(/\b121 minutes\b/);
-    expect(result.reason).toMatch(/\b120 minutes\b/);
+  // Message text from issue #1 (PR #4).
+  it("121-minute message is the new message from #1", () => {
+    expect(check(900, 1021)).toEqual({
+      status: "unavailable",
+      reason: "Duration is 121. Maximum is 120 minutes, please shorten it.",
+    });
   });
 
-  // Message text is changed in issue #1. Turn this into a real assertion when #1 is merged.
-  it.todo("121-minute message tells the user to shorten the duration (after #1)");
+  it("121-minute message has the entered duration, the 120 limit and asks to shorten", () => {
+    const result = check(900, 1021);
+    if (result.status !== "unavailable") throw new Error("expected unavailable");
+    expect(result.reason).toMatch(/\b121\b/);
+    expect(result.reason).toMatch(/\b120 minutes\b/);
+    expect(result.reason).toMatch(/shorten/i);
+  });
 });
 
 describe("Other rules still work", () => {
